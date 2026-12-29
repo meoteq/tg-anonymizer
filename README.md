@@ -1,6 +1,44 @@
-# Telegram HTML to Markdown Cleaner
+<h1 align="center">tg-anonymizer</h1>
 
-Desktop app that converts Telegram chat HTML exports into anonymized Markdown files.
+<p align="center">
+  Telegram HTML chat exports to anonymized Markdown files.<br>
+  Everything runs on your computer.
+</p>
+
+<p align="center">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.3.2-006494?style=for-the-badge&labelColor=1a2530">&nbsp;&nbsp;&nbsp;
+  <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-006494?style=for-the-badge&labelColor=1a2530">&nbsp;&nbsp;&nbsp;
+  <img alt="License" src="https://img.shields.io/badge/license-GPLv3-006494?style=for-the-badge&labelColor=1a2530">
+</p>
+
+<p align="center">
+  <img alt="Rust" src="https://img.shields.io/badge/-Rust-1a2530?style=flat-square&logo=rust&logoColor=9BCBFB">&nbsp;&nbsp;
+  <img alt="egui" src="https://img.shields.io/badge/-egui-1a2530?style=flat-square">&nbsp;&nbsp;
+  <img alt="scraper" src="https://img.shields.io/badge/-scraper-1a2530?style=flat-square">&nbsp;&nbsp;
+  <img alt="regex" src="https://img.shields.io/badge/-regex-1a2530?style=flat-square">&nbsp;&nbsp;
+  <img alt="Markdown" src="https://img.shields.io/badge/-Markdown-1a2530?style=flat-square&logo=markdown&logoColor=9BCBFB">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/clean.png" alt="tg-anonymizer after processing a Telegram export" width="560">
+</p>
+
+tg-anonymizer turns Telegram chat HTML exports into clean, anonymized Markdown files. Participant names, phone numbers, emails, links, card numbers, addresses, and API keys or tokens are replaced with placeholders, and the result is saved to a `.md` file you choose.
+
+[Screenshots](#screenshots) · [Features](#features) · [Usage](#usage) · [Building from source](#building-from-source) · [Privacy](#privacy) · [License](#license)
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/empty.png" alt="tg-anonymizer Clean tab"><br><sub>Clean tab. Drop Telegram HTML exports here or click to add files.</sub></td>
+    <td width="50%"><img src="docs/screenshots/files.png" alt="Selected Telegram export files"><br><sub>Files selected. Start Cleaning writes the anonymized Markdown.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/settings.png" alt="Anonymization settings"><br><sub>Settings. Each type of sensitive data can be toggled on its own.</sub></td>
+    <td width="50%"><img src="docs/screenshots/logs.png" alt="Processing log"><br><sub>Log shows message counts and participant replacements while files are processed.</sub></td>
+  </tr>
+</table>
 
 ## Features
 
