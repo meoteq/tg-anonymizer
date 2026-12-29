@@ -1,4 +1,4 @@
-# Telegram HTML → Markdown Cleaner
+# Telegram HTML to Markdown Cleaner
 
 Desktop app that converts Telegram chat HTML exports into anonymized Markdown files.
 
@@ -6,13 +6,13 @@ Desktop app that converts Telegram chat HTML exports into anonymized Markdown fi
 
 - Drag and drop HTML files from Telegram's "Export chat history", or browse for them
 - Toggle each anonymization option on its own:
-  - Participant names → `[Participant N]`
-  - Phone numbers → `[PHONE]`
-  - Email addresses → `[EMAIL]`
-  - Web links & URLs → `[LINK]`
-  - Credit / debit card numbers → `[CARD]`
-  - Physical addresses → `[ADDRESS]`
-  - API keys, bot tokens, access tokens → `[TOKEN]`
+  - Participant names: `[Participant N]`
+  - Phone numbers: `[PHONE]`
+  - Email addresses: `[EMAIL]`
+  - Web links & URLs: `[LINK]`
+  - Credit / debit card numbers: `[CARD]`
+  - Physical addresses: `[ADDRESS]`
+  - API keys, bot tokens, access tokens: `[TOKEN]`
 - Log shows message counts per file as each file is processed
 - Processes thousands of messages per second using background threads
 - Ships as a single native binary for Windows, macOS and Linux, with no installer
