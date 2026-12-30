@@ -66,10 +66,14 @@ impl AppState {
 
     pub fn add_path(&mut self, path: PathBuf) {
         if path.is_file() {
-            if path.extension().map_or(false, |ext| ext == "html" || ext == "htm") {
-                if !self.selected_files.contains(&path) {
-                    self.selected_files.push(path);
-                }
+            let is_html = path
+                .extension()
+                .and_then(|ext| ext.to_str())
+                .map_or(false, |ext| {
+                    ext.eq_ignore_ascii_case("html") || ext.eq_ignore_ascii_case("htm")
+                });
+            if is_html && !self.selected_files.contains(&path) {
+                self.selected_files.push(path);
             }
         } else if path.is_dir() {
             self.add_directory(path);
@@ -534,12 +538,12 @@ impl AppState {
                         }
 
                         ui.add(
-                            egui::TextEdit::multiline(&mut text)
-                                .font(egui::TextStyle::Monospace)
-                                .text_color(c.tertiary)
-                                .desired_width(f32::INFINITY)
-                                .desired_rows(22)
-                                .frame(false),
+                            egui::Label::new(
+                                egui::RichText::new(text)
+                                    .monospace()
+                                    .color(c.tertiary),
+                            )
+                            .selectable(true),
                         );
                     });
             }
@@ -918,4 +922,40 @@ fn lerp_color(a: egui::Color32, b: egui::Color32, t: f32) -> egui::Color32 {
         (a.b() as f32 + (b.b() as f32 - a.b() as f32) * t) as u8,
         (a.a() as f32 + (b.a() as f32 - a.a() as f32) * t) as u8,
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn add_path_accepts_html_extension_case_insensitively() {
+        let mut path = std::env::temp_dir();
+        let nanos = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        path.push(format!(
+            "tg-anonymizer-gui-test-{}-{}",
+            std::process::id(),
+            nanos
+        ));
+        std::fs::create_dir_all(&path).unwrap();
+
+        let upper = path.join("messages.HTML");
+        let lower_htm = path.join("messages2.htm");
+        let other = path.join("notes.txt");
+        std::fs::write(&upper, "x").unwrap();
+        std::fs::write(&lower_htm, "x").unwrap();
+        std::fs::write(&other, "x").unwrap();
+
+        let mut app = AppState::new();
+        app.add_path(upper.clone());
+        app.add_path(lower_htm.clone());
+        app.add_path(other);
+
+        assert_eq!(app.selected_files, vec![upper, lower_htm]);
+
+        let _ = std::fs::remove_dir_all(&path);
+    }
 }

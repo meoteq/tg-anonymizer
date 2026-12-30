@@ -10,25 +10,16 @@ pub struct Md3Colors {
     pub primary: egui::Color32,
     pub on_primary: egui::Color32,
     pub primary_container: egui::Color32,
-    pub on_primary_container: egui::Color32,
 
-    // Accent – Secondary
-    pub secondary: egui::Color32,
-    pub on_secondary: egui::Color32,
+    // Accent – Secondary container
     pub secondary_container: egui::Color32,
     pub on_secondary_container: egui::Color32,
 
     // Accent – Tertiary
     pub tertiary: egui::Color32,
-    pub on_tertiary: egui::Color32,
-    pub tertiary_container: egui::Color32,
-    pub on_tertiary_container: egui::Color32,
 
     // Error
     pub error: egui::Color32,
-    pub on_error: egui::Color32,
-    pub error_container: egui::Color32,
-    pub on_error_container: egui::Color32,
 
     // Surface hierarchy
     pub surface: egui::Color32,
@@ -39,13 +30,6 @@ pub struct Md3Colors {
     pub surface_container: egui::Color32,
     pub surface_container_high: egui::Color32,
     pub surface_container_highest: egui::Color32,
-    pub surface_dim: egui::Color32,
-    pub surface_bright: egui::Color32,
-
-    // Inverse
-    pub inverse_surface: egui::Color32,
-    pub inverse_on_surface: egui::Color32,
-    pub inverse_primary: egui::Color32,
 
     // Outline
     pub outline: egui::Color32,
@@ -53,44 +37,28 @@ pub struct Md3Colors {
 
     // Utility (MD3 success / good – not in core spec but common)
     pub success: egui::Color32,
-    pub on_success: egui::Color32,
-}
-
-impl Default for Md3Colors {
-    fn default() -> Self {
-        Self::dark()
-    }
 }
 
 impl Md3Colors {
     /// Material Design 3 dark scheme generated from seed #A8C7FA.
     pub fn dark() -> Self {
         Self {
-            // Primary – P-80 / P-20 / P-30 / P-90
+            // Primary – P-80 / P-20 / P-30
             primary:                egui::Color32::from_rgb(168, 199, 250),
             on_primary:             egui::Color32::from_rgb(  6,  46, 111),
             primary_container:      egui::Color32::from_rgb( 30,  70, 136),
-            on_primary_container:   egui::Color32::from_rgb(212, 227, 255),
 
-            // Secondary – S-80 / S-20 / S-30 / S-90
-            secondary:              egui::Color32::from_rgb(189, 195, 215),
-            on_secondary:           egui::Color32::from_rgb( 39,  45,  63),
+            // Secondary container
             secondary_container:    egui::Color32::from_rgb( 62,  67,  86),
             on_secondary_container: egui::Color32::from_rgb(217, 224, 245),
 
-            // Tertiary – T-80 / T-20 / T-30 / T-90
+            // Tertiary
             tertiary:               egui::Color32::from_rgb(218, 189, 226),
-            on_tertiary:            egui::Color32::from_rgb( 62,  40,  72),
-            tertiary_container:     egui::Color32::from_rgb( 86,  63,  96),
-            on_tertiary_container:  egui::Color32::from_rgb(247, 217, 255),
 
             // Error
             error:                  egui::Color32::from_rgb(255, 180, 171),
-            on_error:               egui::Color32::from_rgb(105,   0,   5),
-            error_container:        egui::Color32::from_rgb(147,   0,  10),
-            on_error_container:     egui::Color32::from_rgb(255, 218, 214),
 
-            // Surface hierarchy (N-6 / N-87 / NV-80 / N-4 / N-10 / N-12 / N-17 / N-22 / N-6 / N-24)
+            // Surface hierarchy (N-6 / N-87 / NV-80 / N-4 / N-10 / N-12 / N-17 / N-22)
             surface:                    egui::Color32::from_rgb( 18,  19,  24),
             on_surface:                 egui::Color32::from_rgb(227, 225, 230),
             on_surface_variant:         egui::Color32::from_rgb(196, 199, 208),
@@ -99,13 +67,6 @@ impl Md3Colors {
             surface_container:          egui::Color32::from_rgb( 32,  33,  38),
             surface_container_high:     egui::Color32::from_rgb( 42,  43,  48),
             surface_container_highest:  egui::Color32::from_rgb( 53,  54,  59),
-            surface_dim:                egui::Color32::from_rgb( 18,  19,  24),
-            surface_bright:             egui::Color32::from_rgb( 56,  57,  63),
-
-            // Inverse
-            inverse_surface:        egui::Color32::from_rgb(227, 225, 230),
-            inverse_on_surface:     egui::Color32::from_rgb( 48,  49,  53),
-            inverse_primary:        egui::Color32::from_rgb( 54,  93, 160),
 
             // Outline
             outline:                egui::Color32::from_rgb(142, 145, 154),
@@ -113,7 +74,6 @@ impl Md3Colors {
 
             // Success
             success:                egui::Color32::from_rgb(137, 230, 150),
-            on_success:             egui::Color32::from_rgb(  0,  57,  14),
         }
     }
 }
@@ -122,64 +82,19 @@ impl Md3Colors {
 
 #[allow(dead_code)]
 pub struct Md3Shape {
-    pub none: f32,
-    pub extra_small: f32,
     pub small: f32,
     pub medium: f32,
-    pub large: f32,
-    pub large_increased: f32,
     pub extra_large: f32,
-    pub extra_large_increased: f32,
-    pub extra_extra_large: f32,
     pub full: f32,
 }
 
 impl Default for Md3Shape {
     fn default() -> Self {
         Self {
-            none: 0.0,
-            extra_small: 4.0,
             small: 8.0,
             medium: 12.0,
-            large: 16.0,
-            large_increased: 20.0,
             extra_large: 28.0,
-            extra_large_increased: 32.0,
-            extra_extra_large: 48.0,
             full: 9999.0,
-        }
-    }
-}
-
-// ─── Material Design 3 – Motion Tokens ──────────────────────────────────────
-// egui doesn't have CSS cubic-bezier, so we expose durations + spring params.
-
-#[allow(dead_code)]
-pub struct Md3Motion {
-    // Duration tokens (seconds for egui animate_*)
-    pub short1: f32,
-    pub short2: f32,
-    pub short3: f32,
-    pub short4: f32,
-    pub medium1: f32,
-    pub medium2: f32,
-    pub medium3: f32,
-    pub medium4: f32,
-    pub long2: f32,
-}
-
-impl Default for Md3Motion {
-    fn default() -> Self {
-        Self {
-            short1:  0.05,
-            short2:  0.10,
-            short3:  0.15,
-            short4:  0.20,
-            medium1: 0.25,
-            medium2: 0.30,
-            medium3: 0.35,
-            medium4: 0.40,
-            long2:   0.50,
         }
     }
 }
@@ -249,29 +164,6 @@ impl Default for Md3Spacing {
             lg: 16.0,
             xl: 24.0,
             xxl: 32.0,
-        }
-    }
-}
-
-// ─── Unified Token Accessor ─────────────────────────────────────────────────
-
-#[allow(dead_code)]
-pub struct Md3Theme {
-    pub colors: Md3Colors,
-    pub shape: Md3Shape,
-    pub motion: Md3Motion,
-    pub typo: Md3Type,
-    pub spacing: Md3Spacing,
-}
-
-impl Default for Md3Theme {
-    fn default() -> Self {
-        Self {
-            colors: Md3Colors::default(),
-            shape: Md3Shape::default(),
-            motion: Md3Motion::default(),
-            typo: Md3Type::default(),
-            spacing: Md3Spacing::default(),
         }
     }
 }
