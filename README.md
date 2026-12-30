@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-0.3.2-006494?style=for-the-badge&labelColor=1a2530">&nbsp;&nbsp;&nbsp;
+  <img alt="Version" src="https://img.shields.io/badge/version-0.4.0-006494?style=for-the-badge&labelColor=1a2530">&nbsp;&nbsp;&nbsp;
   <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-006494?style=for-the-badge&labelColor=1a2530">&nbsp;&nbsp;&nbsp;
   <img alt="License" src="https://img.shields.io/badge/license-GPLv3-006494?style=for-the-badge&labelColor=1a2530">
 </p>
