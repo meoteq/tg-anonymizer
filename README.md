@@ -44,7 +44,7 @@ tg-anonymizer turns Telegram chat HTML exports into clean, anonymized Markdown f
 
 - Drag and drop HTML files from Telegram's "Export chat history", or browse for them
 - Toggle each anonymization option on its own:
-  - Participant names: `[Participant N]`
+  - Participant names and `@username` mentions: `[Participant N]`, `[USERNAME]`
   - Phone numbers: `[PHONE]`
   - Email addresses: `[EMAIL]`
   - Web links & URLs: `[LINK]`

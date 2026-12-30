@@ -88,6 +88,13 @@ static EMAIL_RE: Lazy<Regex> = Lazy::new(|| {
     Regex::new(r"(?i)\b[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}\b").unwrap()
 });
 
+// @username mentions (tied to the "Participant Names" toggle). The leading
+// boundary is consumed because the `regex` crate has no lookbehind: group 1
+// is the boundary character (or start of text), group 2 is the username.
+static USERNAME_RE: Lazy<Regex> = Lazy::new(|| {
+    Regex::new(r"(?i)(^|[^\w@])(@[A-Za-z0-9_]{3,32})\b").unwrap()
+});
+
 // Web links — http/https/ftp + bare t.me / vk.com etc. without protocol
 static LINK_RE: Lazy<Regex> = Lazy::new(|| {
     Regex::new(
@@ -325,6 +332,7 @@ where
 // cannot match words inside an already-inserted placeholder such as [CARD].
 const PH_LINK: &str = "\u{E000}";
 const PH_EMAIL: &str = "\u{E001}";
+const PH_USERNAME: &str = "\u{E006}";
 const PH_TOKEN: &str = "\u{E002}";
 const PH_CARD: &str = "\u{E003}";
 const PH_PHONE: &str = "\u{E004}";
@@ -344,7 +352,18 @@ fn redact(mut text: String, settings: &AnonymizeSettings, names_re: &Option<Rege
         text = EMAIL_RE.replace_all(&text, PH_EMAIL).into_owned();
     }
 
-    // 2. Hide tokens
+    // 2. Hide @username mentions (part of the "Participant Names" toggle)
+    if settings.hide_names {
+        text = USERNAME_RE.replace_all(&text, |caps: &regex::Captures| {
+            let full_match = caps.get(0).unwrap().as_str();
+            let username_match = caps.get(2).unwrap().as_str();
+            let prefix_len = full_match.find(username_match).unwrap();
+            let prefix = &full_match[..prefix_len];
+            format!("{}{}", prefix, PH_USERNAME)
+        }).into_owned();
+    }
+
+    // 3. Hide tokens
     if settings.hide_tokens {
         text = TG_BOT_TOKEN_RE.replace_all(&text, PH_TOKEN).into_owned();
         text = BEARER_RE.replace_all(&text, PH_TOKEN).into_owned();
@@ -365,12 +384,12 @@ fn redact(mut text: String, settings: &AnonymizeSettings, names_re: &Option<Rege
         }).into_owned();
     }
 
-    // 3. Hide cards
+    // 4. Hide cards
     if settings.hide_cards {
         text = CARD_RE.replace_all(&text, PH_CARD).into_owned();
     }
 
-    // 4. Hide phones (preserving boundary characters)
+    // 5. Hide phones (preserving boundary characters)
     if settings.hide_phones {
         text = PHONE_RE.replace_all(&text, |caps: &regex::Captures| {
             let full_match = caps.get(0).unwrap().as_str();
@@ -382,13 +401,13 @@ fn redact(mut text: String, settings: &AnonymizeSettings, names_re: &Option<Rege
         }).into_owned();
     }
 
-    // 5. Hide addresses
+    // 6. Hide addresses
     if settings.hide_addresses {
         text = ADDR_RU.replace_all(&text, PH_ADDRESS).into_owned();
         text = ADDR_RU_SHORT.replace_all(&text, PH_ADDRESS).into_owned();
     }
 
-    // 6. Hide names
+    // 7. Hide names
     if settings.hide_names {
         if let Some(re) = names_re {
             text = re
@@ -407,10 +426,11 @@ fn redact(mut text: String, settings: &AnonymizeSettings, names_re: &Option<Rege
         }
     }
 
-    // 7. Turn internal markers into visible placeholders.
+    // 8. Turn internal markers into visible placeholders.
     for (marker, placeholder) in [
         (PH_LINK, "[LINK]"),
         (PH_EMAIL, "[EMAIL]"),
+        (PH_USERNAME, "[USERNAME]"),
         (PH_TOKEN, "[TOKEN]"),
         (PH_CARD, "[CARD]"),
         (PH_PHONE, "[PHONE]"),
@@ -947,6 +967,7 @@ mod tests {
                 "адрес ул. Ленина, д. 5, кв. 3",
                 "адрес [ADDRESS]",
             ),
+            ("Username", "пиши @alice_dev", "пиши [USERNAME]"),
         ];
         for (name, text, expected) in cases {
             assert_eq!(redact_with_names(text, &[name]), expected);
@@ -1002,6 +1023,42 @@ mod tests {
         assert!(content1.contains("**[Participant 2]**: hello"));
 
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn usernames_are_redacted_only_when_names_enabled() {
+        assert_eq!(redact_all("напиши @alice_dev"), "напиши [USERNAME]");
+        assert_eq!(
+            redact_all("@alice_dev, @bob"),
+            "[USERNAME], [USERNAME]"
+        );
+        assert_eq!(redact_all("@username"), "[USERNAME]");
+
+        // Email local part before @ must not be treated as a username when
+        // email redaction is turned off.
+        let mut no_emails = all_enabled();
+        no_emails.hide_emails = false;
+        assert_eq!(
+            redact(
+                "mail@example.com".to_string(),
+                &no_emails,
+                &None,
+                &HashMap::new(),
+            ),
+            "mail@example.com"
+        );
+
+        let mut no_names = all_enabled();
+        no_names.hide_names = false;
+        assert_eq!(
+            redact(
+                "напиши @alice_dev".to_string(),
+                &no_names,
+                &None,
+                &HashMap::new(),
+            ),
+            "напиши @alice_dev"
+        );
     }
 
     #[test]
