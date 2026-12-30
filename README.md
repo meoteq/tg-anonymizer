@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/clean.png" alt="tg-anonymizer after processing a Telegram export" width="560">
+  <img src="docs/screenshots/clean.png?v=2" alt="tg-anonymizer after processing a Telegram export" width="560">
 </p>
 
 tg-anonymizer turns Telegram chat HTML exports into clean, anonymized Markdown files. Participant names, phone numbers, emails, links, card numbers, addresses, and API keys or tokens are replaced with placeholders, and the result is saved to a `.md` file you choose.
@@ -31,12 +31,12 @@ tg-anonymizer turns Telegram chat HTML exports into clean, anonymized Markdown f
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/empty.png" alt="tg-anonymizer Clean tab"><br><sub>Clean tab. Drop Telegram HTML exports here or click to add files.</sub></td>
-    <td width="50%"><img src="docs/screenshots/files.png" alt="Selected Telegram export files"><br><sub>Files selected. Start Cleaning writes the anonymized Markdown.</sub></td>
+    <td width="50%"><img src="docs/screenshots/empty.png?v=2" alt="tg-anonymizer Clean tab"><br><sub>Clean tab. Drop Telegram HTML exports here or click to add files.</sub></td>
+    <td width="50%"><img src="docs/screenshots/files.png?v=2" alt="Selected Telegram export files"><br><sub>Files selected. Start Cleaning writes the anonymized Markdown.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/settings.png" alt="Anonymization settings"><br><sub>Settings. Each type of sensitive data can be toggled on its own.</sub></td>
-    <td width="50%"><img src="docs/screenshots/logs.png" alt="Processing log"><br><sub>Log shows message counts and participant replacements while files are processed.</sub></td>
+    <td width="50%"><img src="docs/screenshots/settings.png?v=2" alt="Anonymization settings"><br><sub>Settings. Each type of sensitive data can be toggled on its own.</sub></td>
+    <td width="50%"><img src="docs/screenshots/logs.png?v=2" alt="Processing log"><br><sub>Log shows message counts and participant replacements while files are processed.</sub></td>
   </tr>
 </table>
 
