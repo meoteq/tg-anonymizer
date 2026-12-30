@@ -19,7 +19,7 @@ jobs:
             target: x86_64-unknown-linux-gnu
             bin_name: tg-anonymizer
             asset_name: tg-anonymizer-linux-x64.AppImage
-          - os: macos-latest
+          - os: macos-15-intel
             target: x86_64-apple-darwin
             bin_name: tg-anonymizer
             asset_name: tg-anonymizer-macos-x64.zip
@@ -70,7 +70,7 @@ jobs:
           ./appimagetool-x86_64.AppImage AppDir ${{ matrix.platform.asset_name }}
 
       - name: Package ZIP (macOS only)
-        if: matrix.platform.os == 'macos-latest'
+        if: matrix.platform.target == 'x86_64-apple-darwin'
         run: |
           cd target/${{ matrix.platform.target }}/release
           zip -r ../../../${{ matrix.platform.asset_name }} ${{ matrix.platform.bin_name }}
