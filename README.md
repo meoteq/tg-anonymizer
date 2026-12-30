@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-0.4.0-006494?style=for-the-badge&labelColor=1a2530">&nbsp;&nbsp;&nbsp;
+  <img alt="Version" src="https://img.shields.io/badge/version-0.5.0-006494?style=for-the-badge&labelColor=1a2530">&nbsp;&nbsp;&nbsp;
   <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-006494?style=for-the-badge&labelColor=1a2530">&nbsp;&nbsp;&nbsp;
   <img alt="License" src="https://img.shields.io/badge/license-GPLv3-006494?style=for-the-badge&labelColor=1a2530">
 </p>
@@ -36,7 +36,7 @@ tg-anonymizer turns Telegram chat HTML exports into clean, anonymized Markdown f
   </tr>
   <tr>
     <td width="50%"><img src="docs/screenshots/settings.png?v=2" alt="Anonymization settings"><br><sub>Settings. Each type of sensitive data can be toggled on its own.</sub></td>
-    <td width="50%"><img src="docs/screenshots/logs.png?v=2" alt="Processing log"><br><sub>Log shows message counts and participant replacements while files are processed.</sub></td>
+    <td width="50%"><img src="docs/screenshots/logs.png?v=3" alt="Processing log"><br><sub>Log shows message counts per file as each file is processed.</sub></td>
   </tr>
 </table>
 
@@ -44,14 +44,17 @@ tg-anonymizer turns Telegram chat HTML exports into clean, anonymized Markdown f
 
 - Drag and drop HTML files from Telegram's "Export chat history", or browse for them
 - Toggle each anonymization option on its own:
-  - Participant names and `@username` mentions: `[Participant N]`, `[USERNAME]`
+  - Participant names, first/last-name aliases and `@username` mentions: `[Participant N]`, `[NAME]`, `[USERNAME]`
   - Phone numbers: `[PHONE]`
   - Email addresses: `[EMAIL]`
   - Web links & URLs: `[LINK]`
   - Credit / debit card numbers: `[CARD]`
   - Physical addresses: `[ADDRESS]`
   - API keys, bot tokens, access tokens: `[TOKEN]`
+- Custom words / names (comma- or newline-separated in Settings): `[CUSTOM]`
+- Names are matched case-insensitively; if an alias belongs to several participants it is replaced with `[NAME]`. Inflected forms (e.g. `Ивану` from `Иван`) are not detected automatically — add them to Custom words / names.
 - Log shows message counts per file as each file is processed
+- Forwarded messages are marked `[Forwarded from [Participant N]]` and the original author is anonymized
 - Processes thousands of messages per second using background threads
 - Ships as a single native binary for Windows, macOS and Linux, with no installer
 - No data is sent anywhere

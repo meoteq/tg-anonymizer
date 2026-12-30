@@ -2,7 +2,7 @@ use eframe::egui;
 use std::path::PathBuf;
 use std::sync::mpsc::{channel, Receiver};
 use std::thread;
-use crate::anonymizer::{run_processing, ProgressMessage};
+use crate::anonymizer::{parse_custom_words, run_processing, ProgressMessage};
 use crate::theme::{Md3Colors, Md3Shape, Md3Spacing, Md3Type};
 
 // ─── App Branding ────────────────────────────────────────────────────────────
@@ -69,6 +69,7 @@ pub struct AppState {
     pub hide_cards: bool,
     pub hide_addresses: bool,
     pub hide_tokens: bool,
+    pub custom_words_input: String,
 
     brand_icon: Option<egui::TextureHandle>,
 }
@@ -94,6 +95,7 @@ impl AppState {
             hide_cards: true,
             hide_addresses: true,
             hide_tokens: true,
+            custom_words_input: String::new(),
             brand_icon: None,
         }
     }
@@ -638,6 +640,26 @@ impl AppState {
                         md3_settings_row(ui, egui_material_icons::icons::ICON_LOCATION_ON, "Physical Addresses", "[ADDRESS]", &mut self.hide_addresses, &c, &s, &t, &sp);
                         md3_divider(ui, &c);
                         md3_settings_row(ui, egui_material_icons::icons::ICON_KEY, "API Keys / Tokens", "[TOKEN]", &mut self.hide_tokens, &c, &s, &t, &sp);
+                        md3_divider(ui, &c);
+                        ui.add_space(sp.sm);
+                        ui.label(
+                            egui::RichText::new("Custom words / names")
+                                .size(t.body_large)
+                                .color(c.on_surface),
+                        );
+                        ui.label(
+                            egui::RichText::new("Comma- or newline-separated, hidden as [CUSTOM]")
+                                .size(t.body_small)
+                                .color(c.on_surface_variant),
+                        );
+                        ui.add_space(sp.xs);
+                        ui.add(
+                            egui::TextEdit::multiline(&mut self.custom_words_input)
+                                .desired_rows(3)
+                                .desired_width(f32::INFINITY)
+                                .hint_text("nicknames, maiden names, ...")
+                                .text_color(c.on_surface),
+                        );
                     });
                 });
             });
@@ -675,9 +697,10 @@ impl AppState {
                 hide_addresses: self.hide_addresses,
                 hide_tokens: self.hide_tokens,
             };
+            let custom_words = parse_custom_words(&self.custom_words_input);
 
             thread::spawn(move || {
-                run_processing(files, save_path, settings, tx);
+                run_processing(files, save_path, settings, custom_words, tx);
             });
         }
     }
