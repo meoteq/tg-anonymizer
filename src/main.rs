@@ -6,7 +6,7 @@ mod theme;
 
 use eframe::egui;
 
-const APP_NAME: &str = "Telegram HTML → Markdown Cleaner";
+const APP_NAME: &str = "tg-anonymizer";
 const APP_ID: &str = "tg-anonymizer";
 const WINDOW_WIDTH: f32 = 640.0;
 const WINDOW_HEIGHT: f32 = 560.0;

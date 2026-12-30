@@ -5,6 +5,37 @@ use std::thread;
 use crate::anonymizer::{run_processing, ProgressMessage};
 use crate::theme::{Md3Colors, Md3Shape, Md3Spacing, Md3Type};
 
+// ─── App Branding ────────────────────────────────────────────────────────────
+
+const BRAND_NAME: &str = "TgAnon";
+const BRAND_ICON_SIZE: f32 = 32.0;
+
+fn load_brand_icon(ctx: &egui::Context) -> Option<egui::TextureHandle> {
+    let bytes = include_bytes!("../resources/tg-anonymizer.png");
+    let image = image::load_from_memory(bytes).ok()?.to_rgba8();
+    let (width, height) = image.dimensions();
+    let primary = Md3Colors::dark().primary;
+    let mut rgba = image.into_raw();
+
+    // Recolor the blue tile to the current UI accent color and turn the white
+    // mask into a transparent cutout so the icon matches the panel style.
+    for px in rgba.chunks_exact_mut(4) {
+        let alpha = px[3] as f32 / 255.0;
+        let white = (px[0] as f32 / 255.0).clamp(0.0, 1.0);
+        let out_alpha = alpha * (1.0 - white);
+        px[0] = primary.r();
+        px[1] = primary.g();
+        px[2] = primary.b();
+        px[3] = (out_alpha * 255.0).round() as u8;
+    }
+
+    let color_image = egui::ColorImage::from_rgba_unmultiplied(
+        [width as usize, height as usize],
+        &rgba,
+    );
+    Some(ctx.load_texture("brand_icon", color_image, egui::TextureOptions::LINEAR))
+}
+
 // ─── Tab State ──────────────────────────────────────────────────────────────
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -38,6 +69,8 @@ pub struct AppState {
     pub hide_cards: bool,
     pub hide_addresses: bool,
     pub hide_tokens: bool,
+
+    brand_icon: Option<egui::TextureHandle>,
 }
 
 impl AppState {
@@ -61,6 +94,7 @@ impl AppState {
             hide_cards: true,
             hide_addresses: true,
             hide_tokens: true,
+            brand_icon: None,
         }
     }
 
@@ -680,6 +714,10 @@ impl eframe::App for AppState {
             }
         }
 
+        if self.brand_icon.is_none() {
+            self.brand_icon = load_brand_icon(ctx);
+        }
+
         // Repaint only during background processing
         if self.is_processing {
             ctx.request_repaint();
@@ -715,12 +753,40 @@ impl eframe::App for AppState {
                 ui.vertical_centered(|ui| {
                     ui.add_space(sp.sm);
 
-                    // App brand mark: "TgHMC" (Title Large)
-                    ui.label(
-                        egui::RichText::new("TgHMC")
-                            .font(egui::FontId::new(t.title_large, egui::FontFamily::Name("bold".into())))
-                            .color(c.primary),
+                    // App brand mark: icon + name (Title Large)
+                    let brand_font = egui::FontId::new(
+                        t.title_large,
+                        egui::FontFamily::Name("bold".into()),
                     );
+                    let brand_galley = ui.painter().layout_no_wrap(
+                        BRAND_NAME.to_string(),
+                        brand_font.clone(),
+                        c.primary,
+                    );
+                    let brand_icon = self.brand_icon.clone();
+                    let icon_gap = 8.0;
+                    let row_width = if brand_icon.is_some() {
+                        BRAND_ICON_SIZE + icon_gap
+                    } else {
+                        0.0
+                    } + brand_galley.size().x;
+
+                    ui.horizontal(|ui| {
+                        ui.spacing_mut().item_spacing.x = 0.0;
+                        ui.add_space(((ui.available_width() - row_width) / 2.0).max(0.0));
+                        if let Some(tex) = &brand_icon {
+                            ui.add(egui::Image::new((
+                                tex.id(),
+                                egui::vec2(BRAND_ICON_SIZE, BRAND_ICON_SIZE),
+                            )));
+                            ui.add_space(icon_gap);
+                        }
+                        ui.label(
+                            egui::RichText::new(BRAND_NAME)
+                                .font(brand_font)
+                                .color(c.primary),
+                        );
+                    });
 
                     ui.add_space(sp.xl);
 
